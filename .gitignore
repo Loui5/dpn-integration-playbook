@@ -1,2 +1,5 @@
 .claude/settings.json
 .claude
+
+# MkDocs build output
+site/

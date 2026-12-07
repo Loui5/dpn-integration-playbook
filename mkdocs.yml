@@ -1,0 +1,212 @@
+# MkDocs configuration for the DPN Integration Playbook site.
+# Build locally:   pip install -r requirements-docs.txt && mkdocs serve
+# Published to GitHub Pages by .github/workflows/docs.yml
+
+site_name: DPN Integration Playbook
+site_description: >-
+  Install, configure, deploy and operate a Data Preparation Node (DPN) within
+  the DSI Data Sharing Infrastructure, on Azure and AWS.
+site_url: https://loui5.github.io/dpn-integration-playbook/
+repo_url: https://github.com/Loui5/dpn-integration-playbook
+repo_name: dpn-integration-playbook
+edit_uri: ""
+copyright: Licensed under the Open Government Licence v3.0 (OGL-UK-3.0)
+
+docs_dir: Docs
+use_directory_urls: true
+
+# Adds README.md (home page), CHANGELOG.md, LICENSE.md etc. from the repo root.
+hooks:
+  - docs_hooks/root_pages.py
+
+watch:
+  - README.md
+  - CHANGELOG.md
+  - docs_hooks
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      # Heading anchors are made GitHub-compatible in docs_hooks/root_pages.py
+  - pymdownx.betterem
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: info
+
+nav:
+  - Home: index.md
+  - Introduction:
+      - "Introduction": 01-introduction-scope/01-introduction.md
+      - "Purpose": 01-introduction-scope/02-purpose-of-document.md
+      - "Intended Audience": 01-introduction-scope/03-intended-audience.md
+  - Infrastructure Deployment:
+      - Azure:
+          - "Overview": 02-dpn-infrastructure-deployment/azure/README.md
+          - "Prerequisites": 02-dpn-infrastructure-deployment/azure/01-prerequisites.md
+          - "Configuration Parameters": 02-dpn-infrastructure-deployment/azure/02-configuration-parameters.md
+          - "Installation Process": 02-dpn-infrastructure-deployment/azure/03-installation-process.md
+          - "Rollback Procedures": 02-dpn-infrastructure-deployment/azure/04-rollback-procedures.md
+          - "Uninstall & Decommissioning": 02-dpn-infrastructure-deployment/azure/05-uninstall-decommissioning.md
+      - AWS:
+          - "Overview": 02-dpn-infrastructure-deployment/aws/README.md
+          - "Prerequisites": 02-dpn-infrastructure-deployment/aws/01-prerequisites.md
+          - "Configuration Parameters": 02-dpn-infrastructure-deployment/aws/02-configuration-parameters.md
+          - "Installation Process": 02-dpn-infrastructure-deployment/aws/03-installation-process.md
+          - "Rollback Procedures": 02-dpn-infrastructure-deployment/aws/04-rollback-procedures.md
+          - "Uninstall & Decommissioning": 02-dpn-infrastructure-deployment/aws/05-uninstall-decommissioning.md
+  - Application Deployment:
+      - "Azure (Azure DevOps)":
+          - "Prerequisites": 03-dpn-application-deployment/azure-ado-beta/01-prerequisites/01-dpn-prerequisites.md
+          - Configuration:
+              - "Common Configuration": 03-dpn-application-deployment/azure-ado-beta/02-configuration/00-common-dpn-configuration.md
+              - "Vault Service": 03-dpn-application-deployment/azure-ado-beta/02-configuration/01-configure-dpn-vault-service.md
+              - "Authentication Service (Keycloak)": 03-dpn-application-deployment/azure-ado-beta/02-configuration/02-configure-dpn-authentication-service.md
+              - "Health Monitoring Service": 03-dpn-application-deployment/azure-ado-beta/02-configuration/03-configure-dpn-health-monitoring-service.md
+              - "Certificate Manager": 03-dpn-application-deployment/azure-ado-beta/02-configuration/04-configure-dpn-certificate-manager.md
+              - "Federator Gateway": 03-dpn-application-deployment/azure-ado-beta/02-configuration/05-configure-dpn-federator-gateway.md
+              - "REST Federator Gateway": 03-dpn-application-deployment/azure-ado-beta/02-configuration/06-configure-dpn-rest-federator-gateway.md
+              - "Data Pipeline": 03-dpn-application-deployment/azure-ado-beta/02-configuration/07-configure-dpn-data-pipelines.md
+              - "File Scan Service": 03-dpn-application-deployment/azure-ado-beta/02-configuration/08-configure-dpn-file-scan-service.md
+          - Installation:
+              - "Common Installation": 03-dpn-application-deployment/azure-ado-beta/03-installation/00-dpn-common-installation-process.md
+              - "Vault Service": 03-dpn-application-deployment/azure-ado-beta/03-installation/01-dpn-vault-installation-process.md
+              - "Authentication Service": 03-dpn-application-deployment/azure-ado-beta/03-installation/02-dpn-authentication-service-installation-process.md
+              - "Health Monitoring Service": 03-dpn-application-deployment/azure-ado-beta/03-installation/03-dpn-health-monitoring-service-installation-process.md
+              - "Certificate Manager": 03-dpn-application-deployment/azure-ado-beta/03-installation/04-dpn-certificate-manager-installation-process.md
+              - "Federator Gateway": 03-dpn-application-deployment/azure-ado-beta/03-installation/05-dpn-federator-gateway-installation-process.md
+              - "REST Federator Gateway": 03-dpn-application-deployment/azure-ado-beta/03-installation/06-dpn-rest-federator-gateway-installation-process.md
+              - "Data Pipeline": 03-dpn-application-deployment/azure-ado-beta/03-installation/07-dpn-data-pipeline-installation-process.md
+              - "File Scan Service": 03-dpn-application-deployment/azure-ado-beta/03-installation/08-dpn-file-scan-service-installation-process.md
+          - "Rollback": 03-dpn-application-deployment/azure-ado-beta/04-rollback/04-rollback-procedures.md
+          - "Uninstall": 03-dpn-application-deployment/azure-ado-beta/05-uninstall/05-uninstall-decommissioning.md
+      - "Azure (GitHub Actions)":
+          - "Prerequisites": 03-dpn-application-deployment/azure-gha-beta/01-prerequisites/01-dpn-prerequisites.md
+          - Configuration:
+              - "Common Configuration": 03-dpn-application-deployment/azure-gha-beta/02-configuration/00-common-dpn-configuration.md
+              - "Vault Service": 03-dpn-application-deployment/azure-gha-beta/02-configuration/01-configure-dpn-vault-service.md
+              - "Authentication Service (Keycloak)": 03-dpn-application-deployment/azure-gha-beta/02-configuration/02-configure-dpn-authentication-service.md
+              - "Health Monitoring Service": 03-dpn-application-deployment/azure-gha-beta/02-configuration/03-configure-dpn-health-monitoring-service.md
+              - "Certificate Manager": 03-dpn-application-deployment/azure-gha-beta/02-configuration/04-configure-dpn-certificate-manager.md
+              - "Federator Gateway": 03-dpn-application-deployment/azure-gha-beta/02-configuration/05-configure-dpn-federator-gateway.md
+              - "REST Federator Gateway": 03-dpn-application-deployment/azure-gha-beta/02-configuration/06-configure-dpn-rest-federator-gateway.md
+              - "Data Pipeline": 03-dpn-application-deployment/azure-gha-beta/02-configuration/07-configure-dpn-data-pipelines.md
+              - "File Scan Service": 03-dpn-application-deployment/azure-gha-beta/02-configuration/08-configure-dpn-file-scan-service.md
+          - Installation:
+              - "Common Installation": 03-dpn-application-deployment/azure-gha-beta/03-installation/00-dpn-common-installation-process.md
+              - "Vault Service": 03-dpn-application-deployment/azure-gha-beta/03-installation/01-dpn-vault-installation-process.md
+              - "Authentication Service": 03-dpn-application-deployment/azure-gha-beta/03-installation/02-dpn-authentication-service-installation-process.md
+              - "Health Monitoring Service": 03-dpn-application-deployment/azure-gha-beta/03-installation/03-dpn-health-monitoring-service-installation-process.md
+              - "Certificate Manager": 03-dpn-application-deployment/azure-gha-beta/03-installation/04-dpn-certificate-manager-installation-process.md
+              - "Federator Gateway": 03-dpn-application-deployment/azure-gha-beta/03-installation/05-dpn-federator-gateway-installation-process.md
+              - "REST Federator Gateway": 03-dpn-application-deployment/azure-gha-beta/03-installation/06-dpn-rest-federator-gateway-installation-process.md
+              - "Data Pipeline": 03-dpn-application-deployment/azure-gha-beta/03-installation/07-dpn-data-pipeline-installation-process.md
+              - "File Scan Service": 03-dpn-application-deployment/azure-gha-beta/03-installation/08-dpn-file-scan-service-installation-process.md
+          - "Rollback": 03-dpn-application-deployment/azure-gha-beta/04-rollback/04-rollback-procedures.md
+          - "Uninstall": 03-dpn-application-deployment/azure-gha-beta/05-uninstall/05-uninstall-decommissioning.md
+      - "AWS (GitHub Actions)":
+          - "Prerequisites": 03-dpn-application-deployment/aws-gha-beta/01-prerequisites/01-dpn-prerequisites.md
+          - Configuration:
+              - "Common Configuration": 03-dpn-application-deployment/aws-gha-beta/02-configuration/00-common-dpn-configuration.md
+              - "Vault Service": 03-dpn-application-deployment/aws-gha-beta/02-configuration/01-configure-dpn-vault-service.md
+              - "Authentication Service (Keycloak)": 03-dpn-application-deployment/aws-gha-beta/02-configuration/02-configure-dpn-authentication-service.md
+              - "Health Monitoring Service": 03-dpn-application-deployment/aws-gha-beta/02-configuration/03-configure-dpn-health-monitoring-service.md
+              - "Certificate Manager": 03-dpn-application-deployment/aws-gha-beta/02-configuration/04-configure-dpn-certificate-manager.md
+              - "Federator Gateway": 03-dpn-application-deployment/aws-gha-beta/02-configuration/05-configure-dpn-federator-gateway.md
+              - "REST Federator Gateway": 03-dpn-application-deployment/aws-gha-beta/02-configuration/06-configure-dpn-rest-federator-gateway.md
+              - "Data Pipeline": 03-dpn-application-deployment/aws-gha-beta/02-configuration/07-configure-dpn-data-pipelines.md
+              - "File Scan Service": 03-dpn-application-deployment/aws-gha-beta/02-configuration/08-configure-dpn-file-scan-service.md
+          - Installation:
+              - "Common Installation": 03-dpn-application-deployment/aws-gha-beta/03-installation/00-dpn-common-installation-process.md
+              - "Vault Service": 03-dpn-application-deployment/aws-gha-beta/03-installation/01-dpn-vault-installation-process.md
+              - "Authentication Service": 03-dpn-application-deployment/aws-gha-beta/03-installation/02-dpn-authentication-service-installation-process.md
+              - "Health Monitoring Service": 03-dpn-application-deployment/aws-gha-beta/03-installation/03-dpn-health-monitoring-service-installation-process.md
+              - "Certificate Manager": 03-dpn-application-deployment/aws-gha-beta/03-installation/04-dpn-certificate-manager-installation-process.md
+              - "Federator Gateway": 03-dpn-application-deployment/aws-gha-beta/03-installation/05-dpn-federator-gateway-installation-process.md
+              - "REST Federator Gateway": 03-dpn-application-deployment/aws-gha-beta/03-installation/06-dpn-rest-federator-gateway-installation-process.md
+              - "Data Pipeline": 03-dpn-application-deployment/aws-gha-beta/03-installation/07-dpn-data-pipeline-installation-process.md
+              - "File Scan Service": 03-dpn-application-deployment/aws-gha-beta/03-installation/08-dpn-file-scan-service-installation-process.md
+          - "Rollback": 03-dpn-application-deployment/aws-gha-beta/04-rollback/04-rollback-procedures.md
+          - "Uninstall": 03-dpn-application-deployment/aws-gha-beta/05-uninstall/05-uninstall-decommissioning.md
+  - User Interfaces:
+      - "DPN Vault Service User Interface Guide": 05-dpn-user-interfaces/01-hashicorp-vault-ui-operations.md
+      - "Federator Client — JobRunr Dashboard User Guide": 05-dpn-user-interfaces/03-federator-client-job-runner-ui-operations.md
+      - "Kafka UI User Interface Guidance for DPN Pipelines": 05-dpn-user-interfaces/04-kafka-ui-operations.md
+      - "DPN Monitoring — OpenSearch Dashboard User Guide": 05-dpn-user-interfaces/05-opensearch-dashboard-ui-operations.md
+      - "Jaeger UI — Trace View Reference Guide": 05-dpn-user-interfaces/06-jaeger-dashboard-ui-operations.md
+      - "Kafka User Guide — DPN Health Monitoring Service": 05-dpn-user-interfaces/07-kafka-health-ui-operations.md
+      - "DPN Portal User Guide": 05-dpn-user-interfaces/08-dpn-portal-ui-operations.md
+      - "DPN Keycloak User Guide": 05-dpn-user-interfaces/09-dpn-keycloak-operations.md
+      - "DSI Certificate Management UI Guide": 05-dpn-user-interfaces/10-dsi-certificate-management-ui-operations.md
+      - "DPN Data Products User Interface Guidance for Data Pipeline Operations": 05-dpn-user-interfaces/11-dpn-data-pipeline-ui-operations.md
+  - Shared DPN:
+      - "Set Up a Shared DPN": 07-shared-dpn-architecture/01-shared-dpn-setup.md
+  - Release Notes:
+      - "Release 2.1.2": 06-release-notes/release-2.1.2-configuration-changes.md
+      - "Release 2.1.1": 06-release-notes/release-2.1.1-configuration-changes.md
+      - "Release 2.1.0": 06-release-notes/release-2.1.0-configuration-changes.md
+      - "Release 2.0.0": 06-release-notes/release-2.0.0-configuration-changes.md
+  - Project:
+      - Changelog: CHANGELOG.md
+      - Contributing: CONTRIBUTING.md
+      - Code of Conduct: CODE_OF_CONDUCT.md
+      - Security: SECURITY.md
+      - Maintainers: MAINTAINERS.md
+      - Acknowledgements: ACKNOWLEDGEMENTS.md
+      - Notice: NOTICE.md
+      - Licence: LICENSE.md
+      - OGL Licence: OGL_LICENSE.md
