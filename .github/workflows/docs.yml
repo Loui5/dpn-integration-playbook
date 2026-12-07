@@ -1,9 +1,8 @@
 name: Publish docs site
 
 on:
+  # Builds on any branch; only the default branch deploys (see `deploy` job).
   push:
-    branches:
-      - release/**
     paths:
       - "Docs/**"
       - "*.md"
